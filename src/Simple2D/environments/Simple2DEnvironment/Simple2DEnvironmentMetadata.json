@@ -6,5 +6,6 @@
 	"package image path": "Simple2DEnvironmentIcon.png",
 	"package path": "Simple2DEnvironment.py",
 	"package class": "Simple2DEnvironment",
-	"renderer class": "Simple2DRenderer"
+	"renderer class": "Simple2DRenderer",
+	"executor class": "AsynchronousExecutor"
 }

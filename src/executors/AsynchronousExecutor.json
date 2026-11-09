@@ -1,0 +1,8 @@
+{
+    "package type": "executor",
+	"package name": "Asynchronous Executor",
+	"author name": "m_machala",
+	"package description": "Executes each cell individually.",
+	"package path": "AsynchronousExecutor.py",
+	"package class": "AsynchronousExecutor"
+}

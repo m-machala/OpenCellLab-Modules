@@ -52,7 +52,7 @@ class Simple3DRenderer(Renderer):
 
         self._backgroundColor = (0, 0, 0, 255)
 
-    def render(self, cell3DList):
+    def render(self, cell3DDataList):
         pitch, yaw, roll = self._cameraRotation
         self._transformationMatrix = self._getRotationMatrix(pitch, yaw, roll)
         
@@ -72,18 +72,17 @@ class Simple3DRenderer(Renderer):
             tan_half_fov = np.tan(fov_rad / 2)
             focal_mult = outputBaseWidth / (2 * tan_half_fov)
 
-        if not cell3DList:
+        if not cell3DDataList:
             outputImage = Image.new("RGBA", (outputBaseWidth, outputBaseHeight), color=self._backgroundColor)
             buffer = BytesIO()
             outputImage.save(buffer, format="PNG")
             return buffer.getvalue()
 
-        count = len(cell3DList)
+        count = len(cell3DDataList)
         raw_positions = np.zeros((count, 3))
         colors = np.empty(count, dtype=object)
 
-        for i, cell in enumerate(cell3DList):
-            data = cell.cellData
+        for i, data in enumerate(cell3DDataList):
             raw_positions[i] = (data["xPosition"], data["yPosition"], data["zPosition"])
             colors[i] = data["color"]
 
@@ -156,7 +155,7 @@ class Simple3DRenderer(Renderer):
             fill = final_colors[i]
             poly = list(zip(final_X[i], final_Y[i]))
             if len(fill) == 3 or (len(fill) >= 4 and fill[3] == 255):
-                outputImageDraw.polygon(poly, fill=fill, outline=(0, 0, 0))
+                outputImageDraw.polygon(poly, fill=tuple(fill), outline=(0, 0, 0))
             else:
 
                 rawMinX = int(min(final_X[i]))
@@ -177,7 +176,7 @@ class Simple3DRenderer(Renderer):
                     overlayDraw = ImageDraw.Draw(overlay)
 
                     localPoly = [(p[0] - minX, p[1] - minY) for p in poly]
-                    overlayDraw.polygon(localPoly, fill=fill, outline=(0, 0, 0))
+                    overlayDraw.polygon(localPoly, fill=tuple(fill), outline=(0, 0, 0))
 
                     outputImage.paste(overlay, (minX, minY), overlay)
         

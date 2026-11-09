@@ -24,7 +24,7 @@ class Simple2DRenderer(Renderer):
 
         self._backgroundColor = (0, 0, 0)
 
-    def render(self, simple2DCellList):
+    def render(self, simple2DCellDataList):
         outputBaseWidth = self.outputResolutionW
         outputBaseHeight = self.outputResolutionH
 
@@ -38,13 +38,13 @@ class Simple2DRenderer(Renderer):
         if outputImageDraw is None:
             return None
         
-        for cell in simple2DCellList:
-            if gridLeftBound - self._scale <= cell.cellData["xPosition"] <= gridRightBound + self._scale and gridTopBound - self._scale <= cell.cellData["yPosition"] <= gridBottomBound + self._scale:
-                topLeftX = min(outputBaseWidth - 1, max(0, math.floor(((cell.cellData["xPosition"] - gridLeftBound) * self._scale))))
-                topLeftY = min(outputBaseHeight - 1, max(0, math.floor(((cell.cellData["yPosition"] - gridTopBound) * self._scale))))
+        for cellData in simple2DCellDataList:
+            if gridLeftBound - self._scale <= cellData["xPosition"] <= gridRightBound + self._scale and gridTopBound - self._scale <= cellData["yPosition"] <= gridBottomBound + self._scale:
+                topLeftX = min(outputBaseWidth - 1, max(0, math.floor(((cellData["xPosition"] - gridLeftBound) * self._scale))))
+                topLeftY = min(outputBaseHeight - 1, max(0, math.floor(((cellData["yPosition"] - gridTopBound) * self._scale))))
 
-                bottomRightX = min(outputBaseWidth - 1, max(0, math.floor(((cell.cellData["xPosition"] - gridLeftBound) * self._scale) + self._scale - 1)))
-                bottomRightY = min(outputBaseHeight - 1, max(0, math.floor(((cell.cellData["yPosition"] - gridTopBound) * self._scale) + self._scale - 1)))
+                bottomRightX = min(outputBaseWidth - 1, max(0, math.floor(((cellData["xPosition"] - gridLeftBound) * self._scale) + self._scale - 1)))
+                bottomRightY = min(outputBaseHeight - 1, max(0, math.floor(((cellData["yPosition"] - gridTopBound) * self._scale) + self._scale - 1)))
 
                 if (topLeftX == bottomRightX or topLeftY == bottomRightY) and self._scale != 1:
                     continue
@@ -52,7 +52,7 @@ class Simple2DRenderer(Renderer):
                 if topLeftX > bottomRightX or topLeftY > bottomRightY:
                     continue
 
-                outputImageDraw.rectangle([(topLeftX, topLeftY), (bottomRightX, bottomRightY)], fill = tuple(cell.cellData["color"]))
+                outputImageDraw.rectangle([(topLeftX, topLeftY), (bottomRightX, bottomRightY)], fill = tuple(cellData["color"]))
 
         # Convert PIL image to PNG bytes
         buffer = BytesIO()

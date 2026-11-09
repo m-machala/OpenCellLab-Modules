@@ -6,5 +6,6 @@
 	"package image path": "Energy2DEnvironmentIcon.png",
 	"package path": "Energy2DEnvironment.py",
 	"package class": "Energy2DEnvironment",
-	"renderer class": "Simple2DRenderer"
+	"renderer class": "Simple2DRenderer",
+	"executor class": "AsynchronousExecutor"
 }

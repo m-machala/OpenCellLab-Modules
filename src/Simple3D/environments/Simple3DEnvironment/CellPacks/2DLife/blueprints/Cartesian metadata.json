@@ -1,0 +1,10 @@
+{
+    "package type": "loader data",
+	"package name": "Cartesian",
+	"author name": "m_machala",
+	"package description": "cartesian intersection configuration",
+    "package path": "Cartesian.json",
+    "environment class": "Simple3DEnvironment",
+    "loader class": "JsonLoader",
+    "cell classes": ["DeadAnchorUniversal"]
+}

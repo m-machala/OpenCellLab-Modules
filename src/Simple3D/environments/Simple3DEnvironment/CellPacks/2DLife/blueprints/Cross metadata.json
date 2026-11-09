@@ -1,0 +1,10 @@
+{
+    "package type": "loader data",
+	"package name": "Cross",
+	"author name": "m_machala",
+	"package description": "cross intersection configuration",
+    "package path": "Cross.json",
+    "environment class": "Simple3DEnvironment",
+    "loader class": "JsonLoader",
+    "cell classes": ["DeadAnchorXYYZ"]
+}

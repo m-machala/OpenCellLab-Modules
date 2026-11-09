@@ -1,0 +1,25 @@
+{
+	"cells": [
+	{
+		"class": "DeadAnchorXYYZ",
+		"data": {
+            "xPosition": 0,
+            "yPosition": 0,
+            "zPosition": 0,
+            "color": [0, 64, 255, 127],
+            "tags": []
+        }
+	},
+
+    {
+		"class": "DeadAnchorXYYZ",
+		"data": {
+            "xPosition": 10,
+            "yPosition": 0,
+            "zPosition": 0,
+            "color": [0, 64, 255, 127],
+            "tags": []
+        }
+	}
+	]
+}

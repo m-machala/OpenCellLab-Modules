@@ -22,6 +22,15 @@ class Simple3DEnvironment(Environment):
         else:
             self._cellMap[(x, y, z)] = cell
 
+    def _rebuildCellMap(self):
+        self._cellMap = {}
+
+        for cell in self._cellExecutor.cellList:
+            self._updateCellMap(cell.cellData["xPosition"], cell.cellData["yPosition"], cell.cellData["zPosition"], cell)
+
+    def _cellsChangedManually(self):
+        self._rebuildCellMap()
+
     def _addToIndices(self, x, y, z, cell):
         self._xIndex[x].add(cell)
         self._yIndex[y].add(cell)

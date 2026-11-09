@@ -1,0 +1,91 @@
+{
+	"cells": [
+	{
+		"class": "DeadAnchorUniversal",
+		"data": {
+            "xPosition": 0,
+            "yPosition": 0,
+            "zPosition": 0,
+            "color": [0, 64, 255, 127],
+            "tags": []
+        }
+	},
+
+    {
+		"class": "DeadAnchorUniversal",
+		"data": {
+            "xPosition": 9,
+            "yPosition": 0,
+            "zPosition": 0,
+              "color": [0, 64, 255, 127],
+            "tags": []
+        }
+	},
+
+    {
+		"class": "DeadAnchorUniversal",
+		"data": {
+            "xPosition": 0,
+            "yPosition": 9,
+            "zPosition": 0,
+            "color": [0, 64, 255, 127],
+            "tags": []
+        }
+	},
+
+    {
+		"class": "DeadAnchorUniversal",
+		"data": {
+            "xPosition": 0,
+            "yPosition": 0,
+            "zPosition": 9,
+            "color": [0, 64, 255, 127],
+            "tags": []
+        }
+	},
+
+    {
+		"class": "DeadAnchorUniversal",
+		"data": {
+            "xPosition": 9,
+            "yPosition": 9,
+            "zPosition": 0,
+            "color": [0, 64, 255, 127],
+            "tags": []
+        }
+	},
+
+    {
+		"class": "DeadAnchorUniversal",
+		"data": {
+            "xPosition": 9,
+            "yPosition": 0,
+            "zPosition": 9,
+            "color": [0, 64, 255, 127],
+            "tags": []
+        }
+	},
+
+    {
+		"class": "DeadAnchorUniversal",
+		"data": {
+            "xPosition": 0,
+            "yPosition": 9,
+            "zPosition": 9,
+            "color": [0, 64, 255, 127],
+            "tags": []
+        }
+	},
+
+    {
+		"class": "DeadAnchorUniversal",
+		"data": {
+            "xPosition": 9,
+            "yPosition": 9,
+            "zPosition": 9,
+            "color": [0, 64, 255, 127],
+            "tags": []
+        }
+	}
+	]
+}

@@ -5,5 +5,6 @@
 	"package description": "Environment for facilitating interactions between cells in a 3D cube grid.",
 	"package path": "Simple3DEnvironment.py",
 	"package class": "Simple3DEnvironment",
-	"renderer class": "Simple3DRenderer"
+	"renderer class": "Simple3DRenderer",
+	"executor class": "AsynchronousExecutor"
 }
