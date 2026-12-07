@@ -1,0 +1,8 @@
+{
+    "package type": "executor",
+	"package name": "Parallel Executor",
+	"author name": "m_machala",
+	"package description": "Processes cells parallelly, executing each of them in the same simulation time step.",
+	"package path": "ParallelExecutor.py",
+	"package class": "ParallelExecutor"
+}
