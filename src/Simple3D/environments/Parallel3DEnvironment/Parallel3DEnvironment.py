@@ -98,8 +98,6 @@ class Parallel3DEnvironment(Environment):
             self._spawnRequests = None
             self._deleteRequests = None
 
-        self._rebuildCellMap()
-
     def _executorClearedCells(self):
         with self._envLock:
             self._clearSpatialStructuresLocked()
@@ -128,6 +126,26 @@ class Parallel3DEnvironment(Environment):
             brain = targetCell.cellBrain
 
         return isinstance(brain, cellType)
+
+    def countNeighborsOfType(self, offsets, cellType):
+        executor = self._getExecutor()
+        currentCell = executor.getCurrentCell() if executor is not None else None
+        if currentCell is None or not offsets:
+            return 0
+
+        xPos = currentCell.cellData["xPosition"]
+        yPos = currentCell.cellData["yPosition"]
+        zPos = currentCell.cellData["zPosition"]
+
+        count = 0
+        with self._envLock:
+            cellMap = self._cellMap
+            for dx, dy, dz in offsets:
+                targetCell = cellMap.get((xPos + dx, yPos + dy, zPos + dz))
+                if targetCell is not None and isinstance(targetCell.cellBrain, cellType):
+                    count += 1
+
+        return count
 
     def spawnCell(self, relativeX, relativeY, relativeZ, newCellBrain):
         executor = self._getExecutor()
@@ -204,30 +222,39 @@ class Parallel3DEnvironment(Environment):
         yPos = currentCellData["yPosition"]
         zPos = currentCellData["zPosition"]
 
-        minX, maxX = sorted((x1 + xPos, x2 + xPos))
-        minY, maxY = sorted((y1 + yPos, y2 + yPos))
-        minZ, maxZ = sorted((z1 + zPos, z2 + zPos))
+        ax1, ax2 = x1 + xPos, x2 + xPos
+        ay1, ay2 = y1 + yPos, y2 + yPos
+        az1, az2 = z1 + zPos, z2 + zPos
+
+        minX = ax1 if ax1 < ax2 else ax2
+        maxX = ax2 if ax1 < ax2 else ax1
+        minY = ay1 if ay1 < ay2 else ay2
+        maxY = ay2 if ay1 < ay2 else ay1
+        minZ = az1 if az1 < az2 else az2
+        maxZ = az2 if az1 < az2 else az1
 
         with self._envLock:
-            candidates = None
-
+            axisSets = []
             if minX == maxX:
-                candidates = set(self._xIndex.get(minX, ()))
-
+                axisSets.append(self._xIndex.get(minX, ()))
             if minY == maxY:
-                yCandidates = self._yIndex.get(minY, set())
-                candidates = set(yCandidates) if candidates is None else candidates.intersection(yCandidates)
-                if not candidates:
-                    return []
-
+                axisSets.append(self._yIndex.get(minY, ()))
             if minZ == maxZ:
-                zCandidates = self._zIndex.get(minZ, set())
-                candidates = set(zCandidates) if candidates is None else candidates.intersection(zCandidates)
-                if not candidates:
-                    return []
+                axisSets.append(self._zIndex.get(minZ, ()))
 
-            if candidates is None:
-                candidates = list(self._cellMap.values())
+            if axisSets:
+                axisSets.sort(key=len)
+                if not axisSets[0]:
+                    return []
+                candidates = set(axisSets[0])
+                for otherSet in axisSets[1:]:
+                    if not otherSet:
+                        return []
+                    candidates.intersection_update(otherSet)
+                    if not candidates:
+                        return []
+            else:
+                candidates = self._cellMap.values()
 
             foundCells = []
             for cell in candidates:
@@ -235,11 +262,10 @@ class Parallel3DEnvironment(Environment):
                 if cellData is currentCellData:
                     continue
 
-                if (
-                    minX <= cellData["xPosition"] <= maxX
-                    and minY <= cellData["yPosition"] <= maxY
-                    and minZ <= cellData["zPosition"] <= maxZ
-                ):
+                cx = cellData["xPosition"]
+                cy = cellData["yPosition"]
+                cz = cellData["zPosition"]
+                if minX <= cx <= maxX and minY <= cy <= maxY and minZ <= cz <= maxZ:
                     foundCells.append(cell)
 
             return foundCells
