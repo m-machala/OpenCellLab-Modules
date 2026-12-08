@@ -1,0 +1,11 @@
+{
+    "package type": "environment",
+	"package name": "Parallel 2D Environment",
+	"author name": "m_machala",
+	"package description": "Environment for facilitating interactions between cells in a 2D square grid.",
+	"package image path": "Parallel2DEnvironmentIcon.png",
+	"package path": "Parallel2DEnvironment.py",
+	"package class": "Parallel2DEnvironment",
+	"renderer class": "Simple2DRenderer",
+	"executor class": "ParallelExecutor"
+}

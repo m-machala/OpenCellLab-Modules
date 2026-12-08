@@ -1,0 +1,17 @@
+{
+    "package type": "cell",
+	"package name": "Parallel Game of Life (single step)",
+	"author name": "m_machala",
+	"package description": "Game of Life cells. Simulates one GoL step every three simulation steps.",
+	"package image path": "GoLIcon.png",
+	"package path": "ParallelGoLSingleStep.py",
+	"environment class": "Parallel2DEnvironment",
+	"cell types": [
+	{
+		"cell class": "AliveCell",
+		"cell name": "Living cell",
+		"cell description": "Living GoL cell",
+		"cell image path": "LivingCell.png"
+	}
+	]
+}
