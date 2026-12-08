@@ -1,0 +1,10 @@
+{
+    "package type": "environment",
+	"package name": "Parallel 3D Environment",
+	"author name": "m_machala",
+	"package description": "Environment for facilitating interactions between cells in a 3D cube grid.",
+	"package path": "Parallel3DEnvironment.py",
+	"package class": "Parallel3DEnvironment",
+	"renderer class": "Simple3DRenderer",
+	"executor class": "ParallelExecutor"
+}

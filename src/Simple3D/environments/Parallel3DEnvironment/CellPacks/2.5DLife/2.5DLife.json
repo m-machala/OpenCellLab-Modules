@@ -1,0 +1,80 @@
+{
+    "package type": "cell",
+    "package name": "2.5D Life",
+    "author name": "m_machala",
+    "package description": "Two-dimensional implementation of Conway's Game of Life running in a three-dimensional environment with plane intersections.",
+    "package path": "2.5DLife.py",
+    "environment class": "Parallel3DEnvironment",
+    "cell types": [
+        {
+            "cell class": "AliveXY",
+            "cell name": "Alive Cell - XY Plane",
+            "cell description": "Living cell active on the XY plane."
+        },
+        {
+            "cell class": "AliveYZ",
+            "cell name": "Alive Cell - YZ Plane",
+            "cell description": "Living cell active on the YZ plane."
+        },
+        {
+            "cell class": "AliveZX",
+            "cell name": "Alive Cell - ZX Plane",
+            "cell description": "Living cell active on the ZX plane."
+        },
+        {
+            "cell class": "DeadXY",
+            "cell name": "Dead Cell - XY Plane",
+            "cell description": "Dead cell active on the XY plane."
+        },
+        {
+            "cell class": "DeadYZ",
+            "cell name": "Dead Cell - YZ Plane",
+            "cell description": "Dead cell active on the YZ plane."
+        },
+        {
+            "cell class": "DeadZX",
+            "cell name": "Dead Cell - ZX Plane",
+            "cell description": "Dead cell active on the ZX plane."
+        },
+        {
+            "cell class": "AnchorUniversal",
+            "cell name": "Universal Anchor",
+            "cell description": "Active structural anchor active on all three planes (XY, YZ, ZX)."
+        },
+        {
+            "cell class": "AnchorXYYZ",
+            "cell name": "Anchor - XY & YZ",
+            "cell description": "Active structural anchor connecting the XY and YZ planes (bridges via Y-axis)."
+        },
+        {
+            "cell class": "AnchorXYZX",
+            "cell name": "Anchor - XY & ZX",
+            "cell description": "Active structural anchor connecting the XY and ZX planes (bridges via X-axis)."
+        },
+        {
+            "cell class": "AnchorYZZX",
+            "cell name": "Anchor - YZ & ZX",
+            "cell description": "Active structural anchor connecting the YZ and ZX planes (bridges via Z-axis)."
+        },
+        {
+            "cell class": "DeadAnchorUniversal",
+            "cell name": "Dead Universal Anchor",
+            "cell description": "Dormant universal anchor waiting for neighbors on all three planes."
+        },
+        {
+            "cell class": "DeadAnchorXYYZ",
+            "cell name": "Dead Anchor - XY & YZ",
+            "cell description": "Dormant anchor bridging XY and YZ planes."
+        },
+        {
+            "cell class": "DeadAnchorXYZX",
+            "cell name": "Dead Anchor - XY & ZX",
+            "cell description": "Dormant anchor bridging XY and ZX planes."
+        },
+        {
+            "cell class": "DeadAnchorYZZX",
+            "cell name": "Dead Anchor - YZ & ZX",
+            "cell description": "Dormant anchor bridging YZ and ZX planes."
+        }
+    ]
+}   
