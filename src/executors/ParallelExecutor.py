@@ -31,6 +31,9 @@ class ParallelExecutor(CellExecutor):
         with self._lock:
             return list(self._cellList)
 
+    def getCells(self):
+        return tuple(self.getCellSnapshot())
+
     def addSpawnedCell(self, parentIndex, cell):
         if cell is None:
             return

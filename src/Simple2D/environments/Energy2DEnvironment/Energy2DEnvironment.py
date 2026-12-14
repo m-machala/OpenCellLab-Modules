@@ -13,9 +13,9 @@ class Energy2DEnvironment(Environment):
         self._arenaSize = 25
 
         self._exportFunctions = [
-            ExportFunction(self._setTopEnergy, "Peak positive energy", ControlElement.SLIDER, [0, 50, 10]),
-            ExportFunction(self._setBottomEnergy, "Peak negative energy", ControlElement.SLIDER, [0, 50, 10]),
-            ExportFunction(self._setArenaSize, "Arena size", ControlElement.SLIDER, [10, 100, 25])
+            ExportFunction(self._setTopEnergy, "Peak positive energy", ControlElement.SLIDER, [0, 50, 10], "top_energy", lambda: round(self._topEnergy * 100)),
+            ExportFunction(self._setBottomEnergy, "Peak negative energy", ControlElement.SLIDER, [0, 50, 10], "bottom_energy", lambda: round(self._bottomEnergy * 100)),
+            ExportFunction(self._setArenaSize, "Arena size", ControlElement.SLIDER, [10, 100, 25], "arena_size", lambda: self._arenaSize)
         ]
         
     def _setTopEnergy(self, value):

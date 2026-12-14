@@ -45,10 +45,40 @@ class Simple3DRenderer(Renderer):
 
         self._FOV = 90
 
-        self._exportFunctions = [ExportFunction(self._changeFOV, "FOV", ControlElement.SLIDER, [1, 1799, 900]),
-                                 ExportFunction(self._changeMovementSpeed, "Movement speed", ControlElement.SLIDER, [1, 1000, int(self._cameraMovementSpeed * 100)]),
-                                 ExportFunction(self._changeRotationSpeed, "Rotation speed", ControlElement.SLIDER, [1, 50, int(self._cameraRotationSpeed * 100)]),
-                                 ExportFunction(self._changeRenderDistance, "Render distance", ControlElement.SLIDER, [1, 250, int(self._renderDistance)])]
+        self._exportFunctions = [
+            ExportFunction(
+                self._changeFOV,
+                "FOV",
+                ControlElement.SLIDER,
+                [1, 1799, 900],
+                "fov",
+                lambda: round(self._FOV * 10),
+            ),
+            ExportFunction(
+                self._changeMovementSpeed,
+                "Movement speed",
+                ControlElement.SLIDER,
+                [1, 1000, int(self._cameraMovementSpeed * 100)],
+                "movement_speed",
+                lambda: round(self._cameraMovementSpeed * 100),
+            ),
+            ExportFunction(
+                self._changeRotationSpeed,
+                "Rotation speed",
+                ControlElement.SLIDER,
+                [1, 50, int(self._cameraRotationSpeed * 100)],
+                "rotation_speed",
+                lambda: round(self._cameraRotationSpeed * 100),
+            ),
+            ExportFunction(
+                self._changeRenderDistance,
+                "Render distance",
+                ControlElement.SLIDER,
+                [1, 250, int(self._renderDistance)],
+                "render_distance",
+                lambda: round(self._renderDistance),
+            ),
+        ]
 
         self._backgroundColor = (0, 0, 0, 255)
 

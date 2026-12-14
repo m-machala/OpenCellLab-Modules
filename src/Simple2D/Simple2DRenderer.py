@@ -19,7 +19,14 @@ class Simple2DRenderer(Renderer):
             ExportFunction(self._moveRight, "Move right", ControlElement.REPEATINGBUTTON, [10]),
             ExportFunction(self._zoomIn, "Zoom in", ControlElement.BUTTON),
             ExportFunction(self._zoomOut, "Zoom out", ControlElement.BUTTON),
-            ExportFunction(self._setMoveSpeed, "Camera speed", ControlElement.SLIDER, [1, 25, 1])            
+            ExportFunction(
+                self._setMoveSpeed,
+                "Camera speed",
+                ControlElement.SLIDER,
+                [1, 25, 1],
+                "camera_speed",
+                lambda: self._moveSpeed,
+            )
         ]
 
         self._backgroundColor = (0, 0, 0)

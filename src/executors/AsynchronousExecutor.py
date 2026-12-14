@@ -46,6 +46,9 @@ class AsynchronousExecutor(CellExecutor):
     def getCellCount(self):
         return(len(self.cellList))
 
+    def getCells(self):
+        return tuple(self.cellList)
+
     def _listCellData(self):
         dataList = []
 
