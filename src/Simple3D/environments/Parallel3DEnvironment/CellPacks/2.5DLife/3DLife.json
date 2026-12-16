@@ -1,0 +1,20 @@
+{
+    "package type": "cell",
+    "package name": "3D Game of Life",
+    "author name": "m_machala",
+    "package description": "Conway's Game of Life running in three dimensions with the 26-cell Moore neighborhood and B3/S23 rules.",
+    "package path": "3DLife.py",
+    "environment class": "Parallel3DEnvironment",
+    "cell types": [
+        {
+            "cell class": "AliveCell",
+            "cell name": "Living 3D Life Cell",
+            "cell description": "Living cell in the 3D Game of Life."
+        },
+        {
+            "cell class": "DeadCell",
+            "cell name": "Dead 3D Life Cell",
+            "cell description": "Candidate cell that becomes alive with exactly three living neighbors."
+        }
+    ]
+}
