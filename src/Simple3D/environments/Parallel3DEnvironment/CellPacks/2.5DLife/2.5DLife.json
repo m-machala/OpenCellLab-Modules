@@ -2,7 +2,7 @@
     "package type": "cell",
     "package name": "2.5D Life",
     "author name": "m_machala",
-    "package description": "Two-dimensional implementation of Conway's Game of Life running in a three-dimensional environment with plane intersections.",
+    "package description": "A Game-of-Life-style system on intersecting planes in a 3D environment, with independently configurable survival and revival ranges for cells active on one, two, or three planes.",
     "package path": "2.5DLife.py",
     "environment class": "Parallel3DEnvironment",
     "cell types": [

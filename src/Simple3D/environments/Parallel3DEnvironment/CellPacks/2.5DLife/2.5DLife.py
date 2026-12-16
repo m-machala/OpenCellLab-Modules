@@ -1,5 +1,6 @@
 from itertools import combinations
 from base_classes.CellBrain import CellBrain
+from ExportFunctions import ControlElement, ExportFunction
 
 PLANES = {
     "xy": tuple((x, y, 0) for x in range(-1, 2) for y in range(-1, 2) if not (x == 0 and y == 0)),
@@ -22,6 +23,82 @@ for _r in range(1, len(PLANE_NAMES) + 1):
                     _seen.add(_offset)
                     _offsets.append(_offset)
         PLANE_SUBSET_OFFSETS[_key] = tuple(_offsets)
+
+MAX_NEIGHBOR_COUNTS = {
+    planeCount: max(
+        len(offsets)
+        for planeSet, offsets in PLANE_SUBSET_OFFSETS.items()
+        if len(planeSet) == planeCount
+    )
+    for planeCount in range(1, len(PLANE_NAMES) + 1)
+}
+
+SURVIVAL_RANGES = {
+    1: [2, 3],
+    2: [2, 5],
+    3: [2, 7],
+}
+REVIVAL_RANGES = {
+    1: [3, 3],
+    2: [3, 4],
+    3: [3, 5],
+}
+
+
+def _isWithinRange(ranges, neighborCount, activePlanes):
+    minimum, maximum = ranges.get(len(activePlanes), (1, 0))
+    return minimum <= neighborCount <= maximum
+
+
+def _makeRangeControl(ranges, planeCount, boundIndex, maximum, identifier, name):
+    def setValue(value):
+        ranges[planeCount][boundIndex] = value
+
+    def getValue():
+        return ranges[planeCount][boundIndex]
+
+    return ExportFunction(
+        setValue,
+        name,
+        ControlElement.SPINBOX,
+        [0, maximum, getValue()],
+        identifier=identifier,
+        valueGetter=getValue,
+    )
+
+
+def getExportFunctions():
+    exportFunctions = []
+    for planeCount in range(1, len(PLANE_NAMES) + 1):
+        planeLabel = "active plane" if planeCount == 1 else "active planes"
+        exportFunctions.append("{} {}".format(planeCount, planeLabel))
+        maxNeighbors = MAX_NEIGHBOR_COUNTS[planeCount]
+        planeDescription = "{} {}".format(planeCount, planeLabel)
+        for rangeName, ranges, prefix in (
+            ("Survival", SURVIVAL_RANGES, "survival"),
+            ("Revival", REVIVAL_RANGES, "revival"),
+        ):
+            exportFunctions.append(
+                _makeRangeControl(
+                    ranges,
+                    planeCount,
+                    0,
+                    maxNeighbors,
+                    "{}_min_{}_plane".format(prefix, planeCount),
+                    "{} minimum neighbors ({})".format(rangeName, planeDescription),
+                )
+            )
+            exportFunctions.append(
+                _makeRangeControl(
+                    ranges,
+                    planeCount,
+                    1,
+                    maxNeighbors,
+                    "{}_max_{}_plane".format(prefix, planeCount),
+                    "{} maximum neighbors ({})".format(rangeName, planeDescription),
+                )
+            )
+    return tuple(exportFunctions)
 
 
 class LifeCell(CellBrain):
@@ -122,11 +199,7 @@ class AliveCell(LifeCell):
                 spawnCell(dx, dy, dz, DeadCell(env, planeTuple))
 
     def updateState(self, activePlanes):
-        # planeCount = len(activePlanes)
-        # overpopulationLimit = 3 + (planeCount - 1) * 2
-        overpopulationLimit = 3
-
-        if self.neighborCount < 2 or self.neighborCount > overpopulationLimit:
+        if not _isWithinRange(SURVIVAL_RANGES, self.neighborCount, activePlanes):
             self._environment.deleteCurrentSpawnNewCell(DeadCell(self._environment, activePlanes))
 
 
@@ -134,10 +207,7 @@ class DeadCell(LifeCell):
     COLOR = (0, 64, 255, 127)
 
     def updateState(self, activePlanes):
-        # planeCount = len(activePlanes)
-        # lifeLimit = 3 + (planeCount - 1)
-        lifeLimit = 3
-        if self.neighborCount >= 3 and self.neighborCount <= lifeLimit:
+        if _isWithinRange(REVIVAL_RANGES, self.neighborCount, activePlanes):
             self._environment.deleteCurrentSpawnNewCell(AliveCell(self._environment, activePlanes))
         elif self.neighborCount == 0:
             self._environment.deleteCurrentCell()
@@ -149,10 +219,7 @@ class AliveAnchor(AliveCell):
         self._environment.addTag("anchor")
 
     def updateState(self, activePlanes):
-        planeCount = len(activePlanes)
-        overpopulationLimit = 3 + (planeCount - 1) * 2
-
-        if self.neighborCount < 2 or self.neighborCount > overpopulationLimit:
+        if not _isWithinRange(SURVIVAL_RANGES, self.neighborCount, activePlanes):
             self._environment.deleteCurrentSpawnNewCell(DeadAnchor(self._environment, activePlanes))
 
 
@@ -162,7 +229,7 @@ class DeadAnchor(DeadCell):
         self._environment.addTag("anchor")
 
     def updateState(self, activePlanes):
-        if self.neighborCount == 3:
+        if _isWithinRange(REVIVAL_RANGES, self.neighborCount, activePlanes):
             self._environment.deleteCurrentSpawnNewCell(AliveAnchor(self._environment, activePlanes))
 
 

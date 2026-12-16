@@ -2,7 +2,7 @@
     "package type": "cell",
     "package name": "3D Game of Life",
     "author name": "m_machala",
-    "package description": "Conway's Game of Life running in three dimensions with the 26-cell Moore neighborhood and B3/S23 rules.",
+    "package description": "Conway's Game of Life running in three dimensions with the 26-cell Moore neighborhood and configurable survival and revival ranges (default B3/S23).",
     "package path": "3DLife.py",
     "environment class": "Parallel3DEnvironment",
     "cell types": [
